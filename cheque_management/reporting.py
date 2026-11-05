@@ -855,7 +855,7 @@ def _party_gl_balances(filters, party_type):
 	entries = frappe.get_list(
 		"GL Entry",
 		filters=gl_filters,
-		fields=["party", "sum(debit) as debit", "sum(credit) as credit"],
+		fields=["party", {"SUM": "debit", "as": "debit"}, {"SUM": "credit", "as": "credit"}],
 		group_by="party",
 		order_by=None,
 		limit_page_length=0,
@@ -923,7 +923,7 @@ def _accounting_reconciliation(filters):
 		frappe.get_list(
 			"GL Entry",
 			filters=gl_filters,
-			fields=["account", "sum(debit) as debit", "sum(credit) as credit"],
+			fields=["account", {"SUM": "debit", "as": "debit"}, {"SUM": "credit", "as": "credit"}],
 			group_by="account",
 			order_by=None,
 			limit_page_length=0,

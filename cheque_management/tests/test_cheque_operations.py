@@ -14,7 +14,7 @@ import json
 from unittest.mock import patch
 
 import frappe
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests import IntegrationTestCase
 from frappe.utils import add_days, flt, nowdate
 
 from cheque_management import api as cheque_api
@@ -55,12 +55,12 @@ def make_account(account_name, parent, root_type, account_type=None):
 	).insert().name
 
 
-class TestChequeOperations(FrappeTestCase):
+class TestChequeOperations(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
 		# bulk_deposit() commits per cheque on purpose (a clerk must know which of
-		# a batch went in), which defeats FrappeTestCase's per-test rollback. A
+		# a batch went in), which defeats IntegrationTestCase's per-test rollback. A
 		# per-run tag keeps each run's cheque numbers unique and lets the counting
 		# tests scope themselves with `search`.
 		cls.RUN = frappe.generate_hash(length=6)
@@ -76,7 +76,7 @@ class TestChequeOperations(FrappeTestCase):
 		"""Remove what the committing tests left behind.
 
 		bulk_deposit() commits per cheque by design, so those rows survive
-		FrappeTestCase's rollback and would otherwise pile up in the site - and
+		IntegrationTestCase's rollback and would otherwise pile up in the site - and
 		show up in a real dashboard, since the test company is a real company.
 		Deleted with SQL because cancelling each submitted voucher through the
 		controller would fight the very guards under test.
@@ -486,6 +486,50 @@ class TestChequeOperations(FrappeTestCase):
 		self.assertEqual(frappe.db.get_value("MFG Cheque", cheque, "status"), "Received")
 		self.assertEqual(gl[self.in_hand], (100.0, 0.0))
 		self.assertEqual(gl[self.post_dated], (0.0, 100.0))
+
+	def test_company_freeze_blocks_administrator_without_leaking_messages(self):
+		company = frappe.get_doc("Company", COMPANY)
+		original_date = company.accounts_frozen_till_date
+		original_role = company.role_allowed_for_frozen_entries
+		try:
+			company.accounts_frozen_till_date = nowdate()
+			company.role_allowed_for_frozen_entries = "Accounts Manager"
+			company.save()
+			messages = list(frappe.message_log)
+			muted = frappe.flags.mute_messages
+
+			# Administrator has every role; ERPNext explicitly disallows that
+			# from bypassing a company's freeze date.
+			self.assertEqual(frappe.session.user, "Administrator")
+			self.assertIsNotNone(ops._posting_blocked(COMPANY, nowdate()))
+			self.assertIsNone(ops._posting_blocked(COMPANY, add_days(nowdate(), 1)))
+			self.assertEqual(frappe.message_log, messages)
+			self.assertEqual(frappe.flags.mute_messages, muted)
+		finally:
+			company.reload()
+			company.accounts_frozen_till_date = original_date
+			company.role_allowed_for_frozen_entries = original_role
+			company.save()
+
+	def test_reversal_freezing_matches_immutable_ledger_validation_date(self):
+		company = frappe.get_doc("Company", COMPANY)
+		original_date = company.accounts_frozen_till_date
+		original_role = company.role_allowed_for_frozen_entries
+		posting_date = add_days(nowdate(), -1)
+		try:
+			company.accounts_frozen_till_date = posting_date
+			company.role_allowed_for_frozen_entries = "Accounts Manager"
+			company.save()
+
+			with patch("erpnext.accounts.utils.is_immutable_ledger_enabled", return_value=False):
+				self.assertIsNotNone(ops._reversal_blocked(COMPANY, posting_date))
+			with patch("erpnext.accounts.utils.is_immutable_ledger_enabled", return_value=True):
+				self.assertIsNone(ops._reversal_blocked(COMPANY, posting_date))
+		finally:
+			company.reload()
+			company.accounts_frozen_till_date = original_date
+			company.role_allowed_for_frozen_entries = original_role
+			company.save()
 
 	def test_maturity_uses_today_when_the_cheque_date_is_closed(self):
 		_pe, cheque = self.capture("T-108-CLOSED", cheque_date=add_days(nowdate(), 30))

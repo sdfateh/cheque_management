@@ -438,14 +438,9 @@ def _append_party_rows(je, cheque, side, dimensions):
 def _reversal_blocked(company, posting_date):
 	"""Would cancelling a Journal Entry posted on `posting_date` be refused?
 
-	Two independent gates, both read from general_ledger.py:664-781:
-
-	* validate_accounting_period(gl_entries) at line 699 always uses the
-	  *original* posting date, so a closed Accounting Period covering it blocks
-	  the cancel outright.
-	* check_freezing_date at line 707 uses the original posting date unless
-	  Accounts Settings.enable_immutable_ledger is on, in which case it uses
-	  today (lines 702-705).
+	Match ERPNext v16's make_reverse_gl_entries: a closed Accounting Period
+	checks the original posting date, while company freezing checks today for
+	an immutable ledger and otherwise checks the original posting date.
 
 	Pre-checked rather than caught blind, so we never mistake an unrelated
 	ValidationError for a closed period. The caller still wraps the cancel in a
@@ -462,15 +457,10 @@ def _reversal_blocked(company, posting_date):
 	if closed:
 		return _("Accounting Period {0} is closed.").format(closed[0][0])
 
-	frozen_upto = frappe.db.get_single_value("Accounts Settings", "acc_frozen_upto")
-	if frozen_upto:
-		immutable = frappe.db.get_single_value("Accounts Settings", "enable_immutable_ledger")
-		check_date = getdate(nowdate()) if immutable else getdate(posting_date)
-		modifier = frappe.db.get_single_value("Accounts Settings", "frozen_accounts_modifier")
-		if getdate(check_date) <= getdate(frozen_upto) and modifier not in frappe.get_roles():
-			return _("Accounts are frozen up to {0}.").format(frozen_upto)
+	from erpnext.accounts.utils import is_immutable_ledger_enabled
 
-	return None
+	check_date = getdate(nowdate()) if is_immutable_ledger_enabled() else getdate(posting_date)
+	return _freezing_blocked(company, check_date)
 
 
 def _posting_blocked(company, posting_date):
@@ -486,11 +476,23 @@ def _posting_blocked(company, posting_date):
 	if closed:
 		return _("Accounting Period {0} is closed.").format(closed[0][0])
 
-	frozen_upto = frappe.db.get_single_value("Accounts Settings", "acc_frozen_upto")
-	modifier = frappe.db.get_single_value("Accounts Settings", "frozen_accounts_modifier")
-	if frozen_upto and getdate(posting_date) <= getdate(frozen_upto) and modifier not in frappe.get_roles():
-		return _("Accounts are frozen up to {0}.").format(frozen_upto)
+	return _freezing_blocked(company, posting_date)
 
+
+def _freezing_blocked(company, posting_date):
+	"""Use ERPNext's company-level freezing and privileged-role rules verbatim."""
+	from erpnext.accounts.general_ledger import check_freezing_date
+
+	# A blocked preflight may select a valid fallback date. Do not leave a
+	# misleading error popup in an otherwise successful lifecycle response.
+	muted = frappe.flags.mute_messages
+	frappe.flags.mute_messages = True
+	try:
+		check_freezing_date(posting_date, company)
+	except frappe.ValidationError as exc:
+		return str(exc)
+	finally:
+		frappe.flags.mute_messages = muted
 	return None
 
 
