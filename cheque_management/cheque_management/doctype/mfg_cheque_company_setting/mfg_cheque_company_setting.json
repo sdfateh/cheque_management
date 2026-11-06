@@ -32,7 +32,7 @@
    "reqd": 1
   },
   {
-   "description": "Used by Clear when the cheque and its type name none.",
+   "description": "Used to settle the cheque when no bank account is set on the cheque or its type.",
    "fieldname": "default_bank_account",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -40,7 +40,7 @@
    "options": "Account"
   },
   {
-   "description": "Where a bounce fee absorbed by the company is booked. No fallback exists on Company, so a fee without this set throws.",
+   "description": "Account for bank fees paid by the company. Required when posting these fees.",
    "fieldname": "bank_charges_account",
    "fieldtype": "Link",
    "in_list_view": 1,
@@ -52,14 +52,14 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Falls back to Company.exchange_gain_loss_account when empty.",
+   "description": "Uses the company's default exchange gain/loss account when left blank.",
    "fieldname": "exchange_gain_loss_account",
    "fieldtype": "Link",
    "label": "Exchange Gain/Loss Account",
    "options": "Account"
   },
   {
-   "description": "Falls back to Company.cost_center when empty.",
+   "description": "Uses the company's default cost center when left blank.",
    "fieldname": "cost_center",
    "fieldtype": "Link",
    "label": "Cost Center",

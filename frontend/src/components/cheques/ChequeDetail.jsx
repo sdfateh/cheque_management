@@ -15,7 +15,7 @@ const ENTRY_LINKS = [
 	["maturity_journal_entry", "Maturity", "journal-entry"],
 	["deposit_journal_entry", "Deposit", "journal-entry"],
 	["deposit_reversal_journal_entry", "Deposit Reversal", "journal-entry"],
-	["clear_payment_entry", "Clear", "payment-entry"],
+	["clear_payment_entry", "Cheque settlement", "payment-entry"],
 	["bounce_journal_entry", "Bounce", "journal-entry"],
 	["bounce_fee_journal_entry", "Bank Fee", "journal-entry"],
 	["source_payment_entry", "Capture", "payment-entry"],

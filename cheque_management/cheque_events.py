@@ -18,6 +18,7 @@ import frappe
 from frappe.utils import add_days, flt, getdate, now_datetime
 
 from cheque_management.i18n import _
+from cheque_management.security import _insert_capture, _save_cheque, _trusted_payment
 
 CHEQUE = "MFG Cheque"
 CHEQUE_TYPE = "MFG Cheque Type"
@@ -90,8 +91,34 @@ def _cheque_face_value(pe):
 # --------------------------------------------------------------------- hooks
 
 
+def validate_tracker_link(doc, method=None):
+	"""Derive ownership from the tracker, never from a submitted Link value."""
+	name = doc.get("custom_mfg_cheque")
+	derived = None
+	if doc.name and not doc.is_new():
+		derived = frappe.db.get_value(
+			CHEQUE, {"source_payment_entry": doc.name}, ["name", "company"], as_dict=True
+		)
+		if not derived:
+			derived = frappe.db.get_value(
+				CHEQUE, {"clear_payment_entry": doc.name}, ["name", "company"], as_dict=True
+			)
+	if name:
+		if _trusted_payment(doc) and doc.payment_type == "Internal Transfer":
+			if frappe.db.get_value(CHEQUE, name, "company") == doc.company:
+				return name
+		if not derived or name != derived.name or derived.company != doc.company:
+			frappe.throw(
+				_("The cheque tracker must belong to this Payment Entry and company."), frappe.PermissionError
+			)
+	elif derived:
+		frappe.throw(_("The cheque tracker link cannot be removed."), frappe.PermissionError)
+	return derived.name if derived else None
+
+
 def validate(doc, method=None):
-	"""Cheap consistency only. Never blocks saving a draft."""
+	"""Validate tracker ownership and cheque capture consistency."""
+	validate_tracker_link(doc)
 	if not _is_cheque_payment(doc):
 		return
 
@@ -109,9 +136,7 @@ def validate(doc, method=None):
 			_("{0} is an Outbound cheque type; a Receive payment needs an Inbound one.").format(ct.name)
 		)
 	if doc.payment_type == "Pay" and ct.direction != "Outbound":
-		frappe.throw(
-			_("{0} is an Inbound cheque type; a Pay payment needs an Outbound one.").format(ct.name)
-		)
+		frappe.throw(_("{0} is an Inbound cheque type; a Pay payment needs an Outbound one.").format(ct.name))
 	if doc.payment_type == "Internal Transfer":
 		frappe.throw(_("An Internal Transfer cannot itself be a cheque capture."))
 
@@ -152,13 +177,13 @@ def before_submit(doc, method=None):
 	if doc.payment_type == "Receive" and doc.paid_to != expected:
 		frappe.throw(
 			_("Paid To must be {0} for cheque type {1}{2}.").format(
-				expected, doc.custom_mfg_cheque_type, _(" (post-dated)") if post_dated else ""
+				expected, doc.custom_mfg_cheque_type, " " + _("(post-dated)") if post_dated else ""
 			)
 		)
 	if doc.payment_type == "Pay" and doc.paid_from != expected:
 		frappe.throw(
 			_("Paid From must be {0} for cheque type {1}{2}.").format(
-				expected, doc.custom_mfg_cheque_type, _(" (post-dated)") if post_dated else ""
+				expected, doc.custom_mfg_cheque_type, " " + _("(post-dated)") if post_dated else ""
 			)
 		)
 
@@ -166,6 +191,7 @@ def before_submit(doc, method=None):
 
 
 def on_submit(doc, method=None):
+	validate_tracker_link(doc)
 	if not _is_cheque_payment(doc):
 		return
 	if doc.get("custom_mfg_cheque"):
@@ -223,9 +249,8 @@ def on_submit(doc, method=None):
 	# triggered this was already permission-checked, and the cheque record is a
 	# derived artifact of it. Whoever may submit the payment may not hold create
 	# on MFG Cheque - and by design nobody does, creation by hand is blocked.
-	cheque.flags.from_payment_entry = True
 	cheque.flags.ignore_permissions = True
-	cheque.insert()
+	_insert_capture(cheque)
 
 	# Persist through the Payment Entry controller and keep this instance
 	# consistent too. A caller may submit and immediately
@@ -238,12 +263,12 @@ def on_submit(doc, method=None):
 		original = frappe.get_doc(CHEQUE, cheque.replaces)
 		original.update({"status": "Replaced", "replaced_by": cheque.name})
 		# The submitted Payment Entry authorizes this derived tracker update.
-		original.save(ignore_permissions=True)
+		_save_cheque(original, ignore_permissions=True)
 
 
 def on_cancel(doc, method=None):
 	"""A capture may only be unwound while the cheque has no life of its own."""
-	name = doc.get("custom_mfg_cheque")
+	name = validate_tracker_link(doc)
 	if not name:
 		return
 
@@ -271,7 +296,7 @@ def on_cancel(doc, method=None):
 		}
 	)
 	# The Payment Entry cancellation authorizes its derived tracker update.
-	cheque.save(ignore_permissions=True)
+	_save_cheque(cheque, ignore_permissions=True)
 
 	# Cancelling a replacement capture cancels the replacement cheque too. Put
 	# the original back where it was so it can be returned or replaced again.
@@ -291,7 +316,7 @@ def on_cancel(doc, method=None):
 					"replaced_by": None,
 				}
 			)
-			original_doc.save(ignore_permissions=True)
+			_save_cheque(original_doc, ignore_permissions=True)
 
 
 def _validate_replacement(pe):
@@ -315,19 +340,17 @@ def _validate_replacement(pe):
 	if not original:
 		frappe.throw(_("Cheque {0} to replace was not found.").format(original_name))
 
-	legal_statuses = (
-		("Bounced", "Returned to Customer") if original.direction == "Inbound" else ("Bounced",)
-	)
+	legal_statuses = ("Bounced", "Returned to Customer") if original.direction == "Inbound" else ("Bounced",)
 	if original.status not in legal_statuses or original.replaced_by:
-		frappe.throw(
-			_("Cheque {0} is no longer available for replacement.").format(original_name)
-		)
+		frappe.throw(_("Cheque {0} is no longer available for replacement.").format(original_name))
 
 	expected_direction = "Inbound" if pe.payment_type == "Receive" else "Outbound"
 	if original.direction != expected_direction:
 		frappe.throw(_("The replacement must have the same direction as cheque {0}.").format(original_name))
 	if original.company != pe.company:
-		frappe.throw(_("The replacement must belong to the same company as cheque {0}.").format(original_name))
+		frappe.throw(
+			_("The replacement must belong to the same company as cheque {0}.").format(original_name)
+		)
 	if original.party_type != pe.party_type or original.party != pe.party:
 		frappe.throw(_("The replacement must use the same party as cheque {0}.").format(original_name))
 
@@ -341,6 +364,4 @@ def _initial_status(direction, post_dated):
 def _dimension_values(source):
 	from cheque_management.cheque_operations import dimension_fieldnames
 
-	return {
-		f: source.get(f) for f in dimension_fieldnames() if source.meta.has_field(f) and source.get(f)
-	}
+	return {f: source.get(f) for f in dimension_fieldnames() if source.meta.has_field(f) and source.get(f)}

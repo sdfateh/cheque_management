@@ -1,0 +1,533 @@
+(post-dated),(مؤجل التاريخ)
+0–7 Days,0–7 أيام
+1–7 Days,1–7 أيام
+31–60 Days,31–60 يوماً
+61–90 Days,61–90 يوماً
+8–30 Days,8–30 يوماً
+> 90 Days,أكثر من 90 يوماً
+A future date makes it post-dated,التاريخ المستقبلي يجعل الشيك مؤجل التاريخ
+A split fee needs a party share between 0 and {0}.,عند تقاسم الرسوم، يجب أن تكون حصة الطرف بين 0 و{0}.
+Account for bank fees paid by the company. Required when posting these fees.,حساب الرسوم البنكية التي تتحملها الشركة. يجب تحديده قبل ترحيل هذه الرسوم.
+Account {0} is not a Bank or Cash account.,الحساب {0} ليس حساباً بنكياً أو نقدياً.
+Accounting Dimensions,الأبعاد المحاسبية
+Accounting Document,المستند المحاسبي
+Accounting Entries,القيود المحاسبية
+Accounting Exceptions,الاستثناءات المحاسبية
+Accounting Period {0} is closed.,الفترة المحاسبية {0} مغلقة.
+Accounting reconciliation difference,فرق مطابقة الحسابات
+"Accounts are company-scoped in ERPNext, so every company that handles cheques needs its own row.",أضف صفاً مستقلاً لكل شركة تتعامل بالشيكات، لأن الحسابات المحاسبية خاصة بكل شركة.
+Accounts are frozen up to {0}.,الحسابات مجمدة حتى {0}.
+Action,الإجراء
+Aging Bucket,فئة عمر الشيك
+Aging Indicator,مؤشر عمر الشيك
+Aging thresholds must be in ascending order.,يجب ترتيب حدود أعمار الشيكات تصاعدياً.
+All Cheques,كل الشيكات
+"All cheque accounts must share one currency, but this type mixes {0}.",يجب أن تكون عملة جميع حسابات الشيك واحدة، لكن هذا النوع يجمع العملات التالية: {0}.
+All cheques,كل الشيكات
+Allocated Amount,المبلغ المخصص
+Allocated oldest first,يُخصص للأقدم أولاً
+Allocations,تخصيصات السداد
+Already Reversed,سبق عكس القيد
+Amount,المبلغ
+Amount (Company Currency),المبلغ بعملة الشركة
+Amount Due,المبلغ المستحق
+Amount must be greater than zero.,يجب أن يكون المبلغ أكبر من صفر.
+An Inbound cheque type needs an Under Collection account: it is where a deposited cheque waits until the bank clears it.,يتطلب نوع الشيك الوارد حساب شيكات تحت التحصيل؛ حيث ينتظر الشيك المودع حتى يقوم البنك بتحصيله.
+An Internal Transfer cannot itself be a cheque capture.,لا يمكن أن يكون التحويل الداخلي نفسه عملية تسجيل شيك.
+"An MFG Cheque is created by submitting a Payment Entry that names a Cheque Type, never by hand: without that entry the cheque has no accounting behind it.",يُنشأ شيك MFG باعتماد قيد دفع يحدد نوع الشيك، وليس يدوياً؛ فبدون هذا القيد لا يكون للشيك أساس محاسبي.
+An Outbound cheque type has no Under Collection stage.,لا يمر نوع الشيك الصادر بمرحلة تحت التحصيل.
+An exchange rate difference of {0} needs an Exchange Gain/Loss account for {1}.,يتطلب فرق سعر الصرف البالغ {0} حساب أرباح/خسائر فروقات العملة لـ{1}.
+An inbound cheque must be received from a Customer.,يجب استلام الشيك الوارد من عميل.
+An outbound cheque must be paid to a Supplier.,يجب دفع الشيك الصادر إلى مورد.
+Any party,أي طرف
+Any status,أي حالة
+Are you sure?,هل أنت متأكد؟
+Asset,الأصول
+Automatically Mature Post-Dated Cheques,إثبات استحقاق الشيكات المؤجلة تلقائياً
+Awaiting clearance,بانتظار التسوية
+Bank,البنك
+Bank Account,الحساب البنكي
+Bank Account for Clearing,الحساب البنكي لتسوية الشيك
+Bank Charges Account,حساب المصاريف البنكية
+Bank Fee,الرسوم البنكية
+Bank Reconciliation Cheque View,الشيكات في التسوية البنكية
+Bank account used to settle the cheque. Editable until the first lifecycle entry is posted.,الحساب البنكي المستخدم لتسوية الشيك. يمكن تعديله حتى ترحيل أول قيد لمعالجة الشيك.
+Bank account {0} belongs to {1}.,الحساب البنكي {0} تابع لـ{1}.
+Bank account {0} does not belong to {1}.,الحساب البنكي {0} لا يتبع {1}.
+Bank account {0} is a group account.,الحساب البنكي {0} حساب تجميعي.
+Bank account {0} is disabled.,الحساب البنكي {0} معطل.
+Bank charge on bounced cheque {0},رسوم بنكية على الشيك المرتجع {0}
+"Bank charges, default accounts",الرسوم البنكية والحسابات الافتراضية
+Bank fee,رسوم البنك
+Both directions,الاتجاهان
+Bounce,إثبات ارتجاع
+Bounce Date,تاريخ الارتجاع
+Bounce Fee Journal Entry,قيد يومية رسوم ارتجاع الشيك
+Bounce Journal Entry,قيد يومية الارتجاع
+Bounce Rate,معدل ارتجاع الشيكات
+Bounce Reason,سبب الارتجاع
+Bounce this cheque?,إثبات ارتجاع هذا الشيك؟
+Bounced,مرتجع
+Bounced Amount,مبلغ الشيكات المرتجعة
+Bounced Cheque Analysis,تحليل الشيكات المرتجعة
+Bounced Cheques,الشيكات المرتجعة
+Bounced Cheques Trend,اتجاه الشيكات المرتجعة
+Bounced cheque,شيك مرتجع
+CFO Accounting Exceptions,استثناءات محاسبية للمدير المالي
+CFO Bounced Cheques,الشيكات المرتجعة للمدير المالي
+CFO Cheque Accounting Exceptions,الاستثناءات المحاسبية للشيكات
+CFO Cheque Aging,أعمار الشيكات للمدير المالي
+CFO Cheque Bounced Trend,اتجاه الشيكات المرتجعة للمدير المالي
+CFO Cheque Cash Flow Forecast,توقع تدفق الشيكات للمدير المالي
+CFO Cheque Inbound vs Outbound,الشيكات الواردة مقابل الصادرة للمدير المالي
+CFO Cheque Management,إدارة الشيكات للمدير المالي
+CFO Cheque Management Dashboard,لوحة إدارة الشيكات للمدير المالي
+CFO Cheque Maturity,استحقاق الشيكات للمدير المالي
+CFO Cheque Metrics,مؤشرات الشيكات للمدير المالي
+CFO Cheque Status Distribution,توزيع حالات الشيكات للمدير المالي
+CFO Cheque Top Customers,العملاء الأعلى انكشافاً مالياً للشيكات
+CFO Cheque Top Suppliers,الموردون الأعلى انكشافاً مالياً للشيكات
+CFO Cheques Due Next 30 Days,شيكات مستحقة خلال 30 يوماً للمدير المالي
+CFO Cheques Due Next 7 Days,شيكات مستحقة خلال 7 أيام للمدير المالي
+CFO Cheques by Bank,شيكات المدير المالي حسب البنك
+CFO Expected Inflow,التدفق الداخل المتوقع للمدير المالي
+CFO Expected Outflow,التدفق الخارج المتوقع للمدير المالي
+CFO GL Reconciliation Difference,فرق المطابقة مع دفتر الأستاذ العام للمدير المالي
+CFO Large-Value Cheques,الشيكات كبيرة القيمة للمدير المالي
+CFO Net Expected Cash Flow,صافي التدفق النقدي المتوقع للمدير المالي
+CFO Overdue Cheques,الشيكات المتأخرة للمدير المالي
+CFO Reporting Thresholds,حدود تقارير المدير المالي
+CFO Total Cheque Exposure,إجمالي الانكشاف المالي للشيكات للمدير المالي
+CFO Total Deposited,إجمالي الشيكات المودعة للمدير المالي
+CFO Total Inbound Bounced,إجمالي الشيكات الواردة المرتجعة للمدير المالي
+CFO Total Inbound Cleared,إجمالي الشيكات الواردة المحصلة للمدير المالي
+CFO Total Inbound PDC,إجمالي الشيكات الواردة المؤجلة للمدير المالي
+CFO Total Issued,إجمالي الشيكات الصادرة للمدير المالي
+CFO Total Outbound Bounced,إجمالي الشيكات الصادرة المرتجعة للمدير المالي
+CFO Total Outbound Cleared,إجمالي الشيكات الصادرة المصروفة للمدير المالي
+CFO Total Outbound PDC,إجمالي الشيكات الصادرة المؤجلة للمدير المالي
+CFO Total Received Cheques,إجمالي الشيكات المستلمة للمدير المالي
+Cancellation,إلغاء القيد
+Cancellation Audit,تدقيق الإلغاء
+Cancellation Date,تاريخ الإلغاء
+Cancellation Reason,سبب الإلغاء
+Cancelled,ملغى
+Cancelled Amount,المبلغ الملغى
+Cancelled By,ألغاه
+Cancelled Cheques,الشيكات الملغاة
+Cancelled From Status,الحالة قبل الإلغاء
+Cannot cancel {0}: cheque {1} already has lifecycle entries of its own. Bounce or reverse the cheque first.,لا يمكن إلغاء {0}: للشيك {1} قيود دورة حياة خاصة به. أرجع الشيك أو اعكسه أولاً.
+Capture,تسجيل
+"Capture it here, without leaving the page",سجله هنا دون مغادرة الصفحة
+Captured,مسجل
+Captured cheque allocations cannot be changed.,لا يمكن تغيير تخصيصات الشيك المسجلة.
+Carried onto every Journal Entry and Payment Entry this cheque generates.,تُدرج هذه الأبعاد في كل قيد يومية وقيد دفع ينشأ عن هذا الشيك.
+Cash,نقد
+Cash Flow Forecast,توقع التدفق النقدي
+Category,الفئة
+Cheque,الشيك
+Cheque Accounting Reconciliation,مطابقة حسابات الشيكات
+Cheque Aging,أعمار الشيكات
+Cheque Audit Trail,مسار تدقيق الشيكات
+Cheque Cancellation Reason,سبب إلغاء الشيك
+Cheque Cash Flow Forecast,توقع التدفق النقدي للشيكات
+Cheque Date,تاريخ الشيك
+Cheque Management,إدارة الشيكات
+Cheque Management Balance,رصيد إدارة الشيكات
+Cheque Maturity,استحقاق الشيكات
+Cheque Number,رقم الشيك
+Cheque Position,مركز الشيكات
+Cheque Register,سجل الشيكات
+Cheque Reports,تقارير الشيكات
+Cheque Transactions,معاملات الشيكات
+Cheque Type,نوع الشيك
+Cheque Type Name,اسم نوع الشيك
+"Cheque Type {0} belongs to {1}, not {2}.",نوع الشيك {0} تابع لـ{1} وليس {2}.
+Cheque Type {0} has no Post-Dated Account.,نوع الشيك {0} لا يحتوي على حساب شيكات مؤجلة.
+"Cheque Type {0} has no Under Collection account, so it cannot be deposited.",نوع الشيك {0} لا يحتوي على حساب تحت التحصيل، لذلك لا يمكن إيداعه.
+Cheque Type {0} has no {1} configured.,نوع الشيك {0} لا يحتوي على {1} مُعد.
+Cheque Type {0} is disabled.,نوع الشيك {0} معطل.
+Cheque date {0} is more than a year after the posting date. Check the year.,تاريخ الشيك {0} يتجاوز تاريخ القيد بأكثر من سنة. تحقق من السنة.
+Cheque due within 7 days,شيك مستحق خلال 7 أيام
+"Cheque no., party, bank…",رقم الشيك، الطرف، البنك…
+Cheque number {0} is already recorded for {1} on {2}.,رقم الشيك {0} مسجل مسبقاً لـ{1} في {2}.
+Cheque settlement,تسوية الشيك
+Cheque types,أنواع الشيكات
+Cheque {0} bounced,تم إرجاع الشيك {0}
+Cheque {0} deposited for collection,تم إيداع الشيك {0} للتحصيل
+Cheque {0} has not been deposited.,لم يتم إيداع الشيك {0}.
+Cheque {0} is backed by accounting entries and cannot be deleted. Cancel its source Payment Entry first.,الشيك {0} مدعوم بقيود محاسبية ولا يمكن حذفه. ألغِ قيد الدفع المصدر أولاً.
+Cheque {0} is no longer available for replacement.,لم يعد الشيك {0} متاحاً للاستبدال.
+Cheque {0} matured,حل تاريخ استحقاق الشيك {0}
+Cheque {0} not found.,لم يتم العثور على الشيك {0}.
+Cheque {0} recorded.,تم تسجيل الشيك {0}.
+Cheque {0} to replace was not found.,لم يتم العثور على الشيك {0} المطلوب استبداله.
+Cheque/Reference Date is the date written on the cheque and is required.,تاريخ الشيك/المرجع هو التاريخ المكتوب على الشيك وهو مطلوب.
+Cheque/Reference No is the cheque number and is required.,رقم الشيك/المرجع هو رقم الشيك وهو مطلوب.
+Cheques,الشيكات
+Cheques Due Maturity,استحقاقات الشيكات
+Cheques Due Next 30 Days,شيكات مستحقة خلال 30 يوماً
+Cheques Due Next 7 Days,شيكات مستحقة خلال 7 أيام
+"Cheques Under Collection: deposited with the bank, not yet cleared. Inbound only.",شيكات تحت التحصيل: شيكات مودعة لدى البنك ولم تُحصّل بعد. خاص بالشيكات الواردة.
+Cheques at or above this company-currency amount trigger a large-value alert. Zero disables the alert.,تُطلق الشيكات التي تبلغ هذا المبلغ بعملة الشركة أو تتجاوزه تنبيه القيمة الكبيرة. الصفر يعطل التنبيه.
+Cheques by Bank,الشيكات حسب البنك
+Clear Payment Entry,قيد دفع تسوية الشيك
+Clear cheque,تسوية الشيك
+Clear filters,مسح عوامل التصفية
+Clear selection,مسح التحديد
+Clear this cheque?,تأكيد تسوية هذا الشيك؟
+Cleared,تمت التسوية
+Clearing Account,الحساب الوسيط للشيكات
+Clearing Accounts,الحسابات الوسيطة للشيكات
+Clearing accounts per company,الحسابات الوسيطة للشيكات لكل شركة
+Company,الشركة
+Company Currency Amount,المبلغ بعملة الشركة
+Company Expense,تتحملها الشركة
+Company Settings,إعدادات الشركات
+Company is required for accounting reconciliation.,الشركة مطلوبة للتسوية المحاسبية.
+Confirm,تأكيد
+Control,الرقابة
+Convenience default for the Clear action. The real bank is only touched on Clear.,الحساب البنكي الافتراضي لتسوية الشيك. لا يتغير رصيد البنك إلا عند التسوية.
+Cost Center,مركز التكلفة
+Count,العدد
+Create the Payment Entry instead,أنشئ قيد الدفع بدلاً من ذلك
+Created,أُنشئ
+Creates the Payment Entry that captures it.,ينشئ قيد الدفع الذي يسجل الشيك.
+Credit,دائن
+Currency,العملة
+Current Status,الحالة الحالية
+Customer,العميل
+Customer Cheque Exposure,الانكشاف المالي لشيكات العملاء
+Customer Cheque Report,تقرير شيكات العملاء
+Customer or supplier with repeated bounced cheques,عميل أو مورد لديه شيكات مرتجعة متكررة
+Dashboard,لوحة المتابعة
+Dashboard Cache (Minutes),مدة التخزين المؤقت للوحة المتابعة (دقائق)
+Dashboard cache lifetime. Zero disables caching.,مدة الاحتفاظ ببيانات لوحة المتابعة مؤقتاً. أدخل صفراً لتعطيل التخزين المؤقت.
+Date,التاريخ
+Dated Reversal,قيد عكسي بتاريخ جديد
+Day,يوم
+Days Outstanding,أيام بقاء الشيك قائماً
+Days Since Deposit,الأيام منذ الإيداع
+Days to Due Date,الأيام حتى الاستحقاق
+Debit,مدين
+Decides which clearing account this cheque is captured into.,يحدد الحساب الوسيط الذي يُثبت فيه الشيك عند تسجيله.
+Default Bank Account,الحساب البنكي الافتراضي
+Default Bounce Fee Treatment,المعالجة الافتراضية لرسوم الارتجاع
+Default Forecast Period,فترة التوقع الافتراضية
+Default Inbound Cheque Type,نوع الشيك الوارد الافتراضي
+Default Outbound Cheque Type,نوع الشيك الصادر الافتراضي
+Deposit,إيداع
+Deposit Date,تاريخ الإيداع
+Deposit Journal Entry,قيد يومية الإيداع
+Deposit Reversal,عكس الإيداع
+Deposit Reversal Journal Entry,قيد يومية عكس الإيداع
+Deposit Reversal Method,طريقة عكس الإيداع
+Deposit of cheque {0} reversed on bounce ({1}),تم عكس إيداع الشيك {0} عند إرجاعه ({1})
+Deposit selected,إيداع المحدد
+Deposit this cheque?,إيداع هذا الشيك؟
+Deposit {0} cheques?,إيداع {0} شيكات؟
+Deposited,مودع
+Deposited Pending Clearance,مودعة وبانتظار التحصيل
+Deposited but not Cleared,مودعة ولم تُحصّل
+Deposited cheque pending clearance for too long,شيك مودع ينتظر التحصيل منذ مدة طويلة
+Deposited {0} cheques.,تم إيداع {0} شيكات.
+"Deposited {0}, failed {1}: {2}",تم إيداع {0}، وفشل {1}: {2}
+"Derived from the accounts. A cheque's face value is carried in its clearing account, so all three accounts must share one currency.",تُحدد العملة من الحسابات. تُثبت القيمة الاسمية للشيك في حسابه الوسيط، لذا يجب أن تكون عملة الحسابات الثلاثة واحدة.
+"Detail reports are capped at 5,000 rows. Narrow the date range for larger datasets.","تقارير التفاصيل محدودة بـ 5,000 صف. ضيّق نطاق التاريخ لمجموعات البيانات الأكبر."
+Difference,الفرق
+Direction,الاتجاه
+Document Type,نوع المستند
+Drawee Bank,البنك المسحوب عليه
+Due Date,تاريخ الاستحقاق
+Due Today,مستحق اليوم
+Due date is the date written on the cheque.,تاريخ الاستحقاق هو التاريخ المكتوب على الشيك.
+Due in 1–7 Days,مستحق خلال 1–7 أيام
+Due in 30 days,مستحقة خلال 30 يوماً
+Due in 31–60 Days,مستحق خلال 31–60 يوماً
+Due in 61–90 Days,مستحق خلال 61–90 يوماً
+Due in 7 days,مستحقة خلال 7 أيام
+Due in 8–30 Days,مستحق خلال 8–30 يوماً
+Due in 90 days,مستحقة خلال 90 يوماً
+Duplicate Cheque,شيك مكرر
+Each one is recorded as being with the bank for collection. Your bank balance does not change until they clear.,يُسجل كل شيك على أنه لدى البنك للتحصيل. لا يتغير رصيد البنك حتى يتم تحصيلها.
+Edit full details,تعديل التفاصيل كاملة
+Enabled,مفعّل
+Equity,حقوق الملكية
+Every cheque from the day it arrives to the day it clears.,كل شيك منذ يوم استلامه وحتى يوم تحصيله.
+Every entry below was created and submitted through a standard Journal Entry or Payment Entry. This module never writes a GL Entry.,أُنشئت القيود أدناه واعتمدت باستخدام مستندات قيد اليومية أو قيد الدفع القياسية، دون تعديل دفتر الأستاذ العام مباشرة.
+Every step is a standard entry. Nothing here writes to the ledger directly.,تعرض هذه القائمة القيود المحاسبية المعتمدة التي أُنشئت لكل مرحلة من معالجة الشيك.
+Exception,فرق يستلزم المراجعة
+Exchange Gain/Loss Account,حساب أرباح وخسائر فروق العملة
+Exchange Rate,سعر الصرف
+Expected Inflow,التدفق الداخل المتوقع
+Expected Outflow,التدفق الخارج المتوقع
+Expense,المصروفات
+Export,تصدير
+Exposure,الانكشاف المالي
+Falls back to Company.cost_center when empty.,يُستخدم مركز التكلفة الافتراضي للشركة عند ترك الحقل فارغاً.
+Falls back to Company.exchange_gain_loss_account when empty.,يُستخدم حساب أرباح وخسائر فروق العملة الافتراضي للشركة عند ترك الحقل فارغاً.
+Fee Absorbed by Company,الرسوم التي تتحملها الشركة
+Fee Recharged to Party,الرسوم المحملة على الطرف
+Fee Treatment,معالجة الرسوم
+Fee treatment must be one of {0}.,يجب أن تكون معالجة الرسوم واحدة من {0}.
+First Threshold,الحد الأول
+Forecast Period,فترة التوقع
+"Forecast period must be 7, 30, 60, 90, or 180 days.",يجب أن تكون فترة التوقع 7 أو 30 أو 60 أو 90 أو 180 يوماً.
+From,من
+From Date,من تاريخ
+GL Balance,رصيد الأستاذ العام
+GL Reconciliation Difference,فرق المطابقة مع دفتر الأستاذ العام
+GL is shown as of the selected date; Cheque Management is a current-state subledger. See Review Notes for the historical snapshot limitation.,يعرض دفتر الأستاذ العام الأرصدة حتى التاريخ المحدد، بينما يعرض سجل الشيكات حالتها الحالية. راجع ملاحظات المراجعة لمعرفة حدود عرض الحالة التاريخية.
+General Ledger permission is required for this report.,صلاحية قراءة الأستاذ العام مطلوبة لهذا التقرير.
+Group,المجموعة
+Group By,تجميع حسب
+Group By Period,التجميع حسب الفترة
+Groups,المجموعات
+Handover Note,ملاحظة التسليم
+Handover and Replacement,التسليم والاستبدال
+Has Downstream Entries,له قيود لاحقة
+Held until their date arrives,محفوظة حتى يحين تاريخها
+How the deposit was unwound on bounce. A dated reversal is used when the original period is closed or frozen.,طريقة عكس الإيداع عند ارتجاع الشيك. يُستخدم قيد عكسي بتاريخ جديد إذا كانت الفترة الأصلية مغلقة أو مجمدة.
+In Hand,في الحيازة
+"In hand, waiting to go to the bank",في الحيازة وبانتظار الإيداع في البنك
+Inbound,وارد
+Inbound Position,مركز الشيكات الواردة
+Inbound: Cheques in Hand. Outbound: Cheques Payable. Must NOT have Account Type = Bank or Cash.,للوارد: شيكات برسم التحصيل. للصادر: شيكات برسم الدفع. يجب ألا يكون نوع الحساب «بنك» أو «نقد».
+Income,الإيرادات
+Invoice,الفاتورة
+Is Cheque,طريقة دفع بالشيك
+Issued,صادر
+Issued but not Cleared,صادرة ولم تُصرف
+Journal Entry,قيد اليومية
+Large-Value Cheque Threshold,حد الشيك كبير القيمة
+Large-Value Cheques,الشيكات كبيرة القيمة
+Large-value cheque,شيك كبير القيمة
+Later,استحقاقات لاحقة
+Liability,الالتزامات
+Lifecycle Entries,قيود مراحل معالجة الشيك
+Link search is not available for {0}.,البحث في الحقول المرتبطة غير متاح لنوع المستند {0}.
+Liquidity and Exposure,السيولة والانكشاف المالي
+Loading…,جارٍ التحميل…
+MFG Cheque,سجل الشيك
+MFG Cheque Allocation,تخصيص سداد الشيك
+MFG Cheque Company Setting,إعدادات الشيكات للشركة
+MFG Cheque Settings,إعدادات إدارة الشيكات
+MFG Cheque Settings has no Bank Charges account for {0}.,لم يُحدد حساب المصاريف البنكية للشركة {0} في إعدادات إدارة الشيكات.
+MFG Cheque Type,نوع الشيك
+Management Reports,تقارير الإدارة
+Mature,إثبات الاستحقاق
+Mature this cheque?,إثبات استحقاق هذا الشيك؟
+Matured / Issued,استحق / صدر
+Matured / Received,استحق / استُلم
+Maturity,الاستحقاق
+Maturity Bucket,شريحة الاستحقاق
+Maturity Journal Entry,قيد يومية الاستحقاق
+Maturity profile,توزيع الاستحقاقات
+Maximum Rows,الحد الأقصى للصفوف
+"Mirrors the source Payment Entry's allocation, so a bounce re-opens each invoice by exactly what this cheque paid off it.",تعكس تخصيصات قيد الدفع الأصلي، لإعادة المبلغ المسدد بهذا الشيك إلى الرصيد المستحق لكل فاتورة عند ارتجاعه.
+Missing accounting document,مستند محاسبي مفقود
+Missing bank account,حساب بنكي مفقود
+Missing cheque type,نوع شيك مفقود
+Missing: {0},ناقص: {0}
+"Mode of Payment {0} is a cheque mode, so a Cheque Type is required.",طريقة الدفع {0} مخصصة للشيكات، لذلك يجب تحديد نوع الشيك.
+Month,شهر
+More than the cheque - the rest stays outstanding.,القيمة أكبر من الشيك؛ وسيبقى الباقي مستحقاً.
+Moved only by the lifecycle actions. There is no Draft: a cheque is born from a submitted Payment Entry.,تتغير الحالة فقط عبر إجراءات معالجة الشيك. لا توجد حالة مسودة؛ إذ يُنشأ السجل عند اعتماد قيد الدفع.
+Moves it out of the post-dated account into the ordinary clearing account. No bank movement.,ينقل قيمة الشيك من حساب الشيكات المؤجلة إلى الحساب الوسيط دون أي حركة على الحساب البنكي.
+"Name it with the company abbreviation, e.g. ""Inbound Regular - DD"": the same conceptual type exists once per company.",أضف اختصار الشركة إلى الاسم، مثل «وارد عادي - DD»، لتمييز نوع الشيك الخاص بكل شركة.
+Needs attention,تحتاج متابعة
+Net Cash Flow,صافي التدفق النقدي
+Net Cheque Position,صافي مركز الشيكات
+Net Expected Cash Flow,صافي التدفق النقدي المتوقع
+Net Position,صافي المركز
+New Status,الحالة الجديدة
+"No bank account is set for cheque {0}. Set one on the cheque, on its Cheque Type, or in MFG Cheque Settings for {1}.",لم يُحدد حساب بنكي للشيك {0}. حدده على الشيك أو نوع الشيك أو في إعدادات شيكات MFG للشركة {1}.
+No bank movement.,لا توجد حركة على الحساب البنكي.
+No cheques here,لا توجد شيكات هنا
+None,لا يوجد
+Not Set,غير محدد
+Nothing outstanding.,لا توجد شيكات قائمة.
+Nothing overdue or bounced.,لا توجد شيكات متأخرة أو مرتجعة.
+Number of Accounting Exceptions,عدد الاستثناءات المحاسبية
+Number of Cheques,عدد الشيكات
+Open Inbound Amount,قيمة الشيكات الواردة القائمة
+Open Inbound Cheques,الشيكات الواردة القائمة
+Opens a draft Payment Entry for the new cheque. Nothing is posted until you submit that entry.,يفتح مسودة قيد دفع للشيك الجديد، ولا يُرحّل شيء حتى اعتماد القيد.
+Optional audit reason copied to MFG Cheque if this Payment Entry is cancelled.,سبب اختياري لأغراض التدقيق، يُنسخ إلى سجل الشيك عند إلغاء قيد الدفع.
+Original Status,الحالة الأصلية
+"Our bank account, used by Clear. Editable until the cheque clears.",حساب الشركة البنكي المستخدم لتسوية الشيك.
+Outbound,صادر
+Outbound Position,مركز الشيكات الصادرة
+Outstanding Amount,المبلغ المتبقي المستحق
+Outstanding Cheque Exposure,الانكشاف المالي للشيكات القائمة
+Outstanding Cheques,الشيكات القائمة
+"Outstanding cheques by when they fall due, in company currency.",توزيع الشيكات القائمة حسب تاريخ الاستحقاق، بعملة الشركة.
+Over 90 Days,أكثر من 90 يوماً
+Overdue,متأخر
+Overdue Cheques,الشيكات المتأخرة
+Overdue cheque,شيك متأخر
+"Overdue with the bank, and anything that bounced.",المتأخرة لدى البنك وأي شيكات مرتجعة.
+Paid From must be {0} for cheque type {1}{2}.,يجب أن يكون الحساب المدفوع منه {0} لنوع الشيك {1}{2}.
+Paid To must be {0} for cheque type {1}{2}.,يجب أن يكون الحساب المدفوع إليه {0} لنوع الشيك {1}{2}.
+Party,الطرف
+Party Account,حساب الطرف
+Party Name,اسم الطرف
+Party Type,نوع الطرف
+"Payment Entries using this Mode of Payment must name an MFG Cheque Type before they can be submitted, and generate an MFG Cheque record.",يجب تحديد نوع الشيك في قيود الدفع التي تستخدم طريقة الدفع هذه قبل اعتمادها. يُنشأ سجل الشيك عند الاعتماد.
+Payment Entry,قيد الدفع
+Pending Amount,المبلغ قيد المعالجة
+Pending Clearance,بانتظار التحصيل
+Pending Clearance Alert (Days),تنبيه انتظار التحصيل (أيام)
+Per Company,حسب الشركة
+Percentage,النسبة المئوية
+Period,الفترة
+Please log in to manage cheques.,يرجى تسجيل الدخول لإدارة الشيكات.
+Post-Dated,مؤجل التاريخ
+Post-Dated Account,حساب الشيكات المؤجلة
+Post-Dated Held,مؤجل في الحيازة
+Post-dated diary,دفتر الشيكات المؤجلة
+Preselected in the bounce dialog. Every bounce can still choose.,تُحدد مسبقاً في نافذة ارتجاع الشيك، ويمكن تغييرها لكل عملية ارتجاع.
+Previous Status,الحالة السابقة
+Project,المشروع
+Reason,السبب
+Received,مستلم
+Received Cheques,الشيكات المستلمة
+Recharge to Party,تُحمّل على الطرف
+Reconciled,مطابق
+Reconciliation Tolerance,الفرق المسموح به في المطابقة
+Record a cheque,تسجيل شيك
+Record any cheque,تسجيل أي شيك
+Record cheque,تسجيل الشيك
+Records that the cheque is with the bank for collection. Your bank balance does not change until it clears.,يسجل أن الشيك لدى البنك للتحصيل، ولا يتغير رصيد البنك حتى يتم تحصيله.
+Records the physical handover only. The accounting was already restored when it bounced.,يسجل التسليم الفعلي فقط؛ فقد تمت استعادة الأثر المحاسبي عند إرجاع الشيك.
+Related Accounting Documents,المستندات المحاسبية المرتبطة
+Repeated Bounce Threshold,حد الارتجاع المتكرر
+Repeated Bouncer,طرف تتكرر لديه الشيكات المرتجعة
+Replace,استبدال
+Replaced,مستبدل
+Replaced By,استُبدل بـ
+Replaces,يستبدل
+Replaces Cheque,بديل عن الشيك
+"Restores the party balance in one step. For an inbound cheque, it also reverses the deposit. Record any bank fee below.",يعيد رصيد الطرف في خطوة واحدة، ويعكس الإيداع أيضاً للشيك الوارد. سجّل أي رسوم بنكية أدناه.
+Return To Party,إعادة إلى العميل
+Return this cheque to the customer?,إعادة هذا الشيك إلى العميل؟
+Return to Customer,إعادة إلى العميل
+Returned On,تاريخ الإعادة
+Returned to Customer,مُعاد إلى العميل
+Risk and Control,المخاطر والرقابة
+Row {0}: {1} already has a row.,الصف {0}: يوجد صف للشركة {1} مسبقاً.
+Row {0}: {1} cannot be negative.,الصف {0}: لا يمكن أن تكون قيمة {1} سالبة.
+Row {0}: {1} does not belong to {2}.,الصف {0}: {1} لا يتبع الشركة {2}.
+Search cheques,البحث في الشيكات
+Search filters must be an object or list.,يجب أن تكون عوامل تصفية البحث كائن بيانات أو قائمة.
+Search {0}…,البحث عن {0}…
+Second Threshold,الحد الثاني
+Select a cheque to see where it is and what you can do with it.,اختر شيكاً لمعرفة مكانه والإجراءات المتاحة عليه.
+Select all depositable cheques,تحديد كل الشيكات القابلة للإيداع
+Select {0},تحديد {0}
+Selected,محدد
+Series,سلسلة الترقيم
+Set automatically on submit.,يُحدد تلقائياً عند الاعتماد.
+Set by the Replace action on a bounced cheque.,يُحدد عبر إجراء الاستبدال للشيك المرتجع.
+Set from cheque type {0} (post-dated).,تم تعيينه من نوع الشيك {0} (مؤجل التاريخ).
+Set from cheque type {0}.,تم تعيينه من نوع الشيك {0}.
+Set the moment this cheque has lifecycle entries of its own. Locks the money fields and blocks cancelling the source Payment Entry.,يُحدد عند إنشاء قيود لمعالجة الشيك، ويمنع إلغاء قيد الدفع الأصلي.
+Set when this cheque has lifecycle entries. Blocks cancellation of the source Payment Entry.,يُحدد عند إنشاء قيود لمعالجة الشيك، ويمنع إلغاء قيد الدفع الأصلي.
+Set when this entry was generated by a cheque lifecycle action.,يُحدد إذا أُنشئ هذا القيد بواسطة أحد إجراءات معالجة الشيك.
+Settings,الإعدادات
+Settles,الفواتير المسددة
+Share recharged to the party,الحصة المحملة على الطرف
+Shortcuts,اختصارات
+Source,المصدر
+Source Invoice,الفاتورة المصدر
+Source Payment Entry,قيد الدفع المصدر
+Split,تقاسم الرسوم
+Start a replacement cheque?,بدء شيك بديل؟
+Status,الحالة
+Supplier,المورد
+Supplier Cheque Exposure,الانكشاف المالي لشيكات الموردين
+Supplier Cheque Report,تقرير شيكات الموردين
+The bank the customer's cheque is drawn on.,البنك المسحوب عليه شيك العميل.
+The cheque tracker link cannot be removed.,لا يمكن إزالة رابط سجل الشيك.
+The cheque tracker must belong to this Payment Entry and company.,يجب أن يكون سجل الشيك تابعاً لقيد الدفع وهذه الشركة.
+The customer will be re-debited,سيُعاد تسجيل المبلغ مديناً على حساب العميل:
+The date written on the cheque was in the future when it was booked.,كان التاريخ المدون على الشيك لاحقاً لتاريخ تسجيله.
+The only entry that touches the real bank.,القيد الذي يؤثر في رصيد الحساب البنكي الفعلي.
+"The original deposit period was closed, so the reversal was posted on the bounce date instead of cancelling the deposit.",أُغلقت فترة الإيداع الأصلية، لذلك رُحّل العكس بتاريخ إرجاع الشيك بدلاً من إلغاء الإيداع.
+"The party balance has been restored. Hand the cheque back, then record a replacement.",تمت استعادة رصيد الطرف. أعد الشيك ثم سجّل شيكاً بديلاً.
+"The rate the cheque is carried at, from the source Payment Entry.",سعر الصرف المثبت للشيك في قيد الدفع الأصلي.
+The real bank account this cheque will eventually clear through. Not used at capture - the bank is only touched on Clear.,الحساب البنكي الفعلي لتسوية الشيك. لا يُستخدم عند التسجيل؛ إذ يتأثر رصيده عند التسوية فقط.
+The receivable/payable the capture hit. A bounce re-opens this exact account.,حساب الذمم المدينة أو الدائنة الذي تأثر بتسجيل الشيك. يُعاد إثبات الرصيد في الحساب نفسه عند الارتجاع.
+The replacement must belong to the same company as cheque {0}.,يجب أن يتبع الشيك البديل الشركة نفسها للشيك {0}.
+The replacement must have the same direction as cheque {0}.,يجب أن يكون للشيك البديل اتجاه الشيك {0} نفسه.
+The replacement must use the same party as cheque {0}.,يجب أن يستخدم الشيك البديل الطرف نفسه للشيك {0}.
+The source Payment Entry's Cheque/Reference No.,رقم الشيك أو المرجع في قيد الدفع الأصلي.
+The submitted Payment Entry that captured this cheque. Unique: exactly one cheque record per capture.,قيد الدفع المعتمد الذي سجل الشيك. يرتبط كل قيد بسجل شيك واحد فقط.
+The supplier will be re-credited,سيُعاد تسجيل المبلغ دائناً في حساب المورد:
+The things a cheque desk does every day.,الإجراءات اليومية لإدارة الشيكات.
+Third Threshold,الحد الثالث
+This is the step that moves real money in your bank account.,هذه الخطوة التي تحرك الرصيد الفعلي في حسابك البنكي.
+Time,الوقت
+To,إلى
+To Date,إلى تاريخ
+To deposit,جاهزة للإيداع
+Total Amount,إجمالي المبلغ
+Total Cheque Exposure,إجمالي الانكشاف المالي للشيكات
+Total Deposited,إجمالي المودع
+Total Exposure,إجمالي الانكشاف المالي
+Total Inbound Bounced,إجمالي الوارد المرتجع
+Total Inbound Cleared,إجمالي الشيكات الواردة المحصلة
+Total Inbound PDC,إجمالي الوارد المؤجل
+Total Issued,إجمالي الصادر
+Total Outbound Bounced,إجمالي الصادر المرتجع
+Total Outbound Cleared,إجمالي الشيكات الصادرة المصروفة
+Total Outbound PDC,إجمالي الصادر المؤجل
+Total Received Cheques,إجمالي الشيكات المستلمة
+"Try widening the filters, or clear them to see everything.",وسّع عوامل التصفية أو امسحها لرؤية جميع الشيكات.
+Type,النوع
+Undated,بلا تاريخ
+Under Collection Account,حساب الشيكات تحت التحصيل
+Unknown CFO cheque chart: {0},مخطط شيكات المدير المالي غير معروف: {0}
+Unknown CFO cheque metric: {0},مؤشر شيكات المدير المالي غير معروف: {0}
+Unknown cheque report: {0},تقرير الشيكات غير معروف: {0}
+Used by Clear when the cheque and its type name none.,يُستخدم عند تسوية الشيك إذا لم يُحدد حساب بنكي في الشيك أو في نوعه.
+Used to settle the cheque when no bank account is set on the cheque or its type.,يُستخدم عند تسوية الشيك إذا لم يُحدد حساب بنكي في الشيك أو في نوعه.
+User,المستخدم
+Uses the company's default cost center when left blank.,يُستخدم مركز التكلفة الافتراضي للشركة عند ترك الحقل فارغاً.
+Uses the company's default exchange gain/loss account when left blank.,يُستخدم حساب أرباح وخسائر فروق العملة الافتراضي للشركة عند ترك الحقل فارغاً.
+Warning,تنبيه
+Week,أسبوع
+"What is in flight, what falls due, and what needs attention today.",الشيكات قيد المعالجة والاستحقاقات وما يحتاج إلى متابعة اليوم.
+What this cheque paid off that invoice. A bounce re-opens each invoice by exactly this much.,المبلغ المسدد من الفاتورة بواسطة هذا الشيك. يُعاد هذا المبلغ إلى رصيدها المستحق عند الارتجاع.
+"When off, a matured post-dated cheque waits for someone to press Mature instead of being moved by the daily job.",عند التعطيل، يُثبت استحقاق الشيك المؤجل يدوياً بدلاً من معالجته تلقائياً بالمهمة اليومية.
+When the physical cheque went back to the customer. No accounting: the bounce already restored the receivable.,تاريخ إعادة أصل الشيك إلى العميل. لا ينشأ قيد محاسبي؛ فقد أُعيد إثبات الذمة المدينة عند الارتجاع.
+"Where a bounce fee absorbed by the company is booked. No fallback exists on Company, so a fee without this set throws.",حساب الرسوم البنكية التي تتحملها الشركة. يجب تحديده قبل ترحيل هذه الرسوم.
+Where a cheque dated in the future is held until it matures.,الحساب الذي تُثبت فيه الشيكات المؤجلة حتى حلول تاريخ استحقاقها.
+Who pays it,من يتحملها
+With the Bank,لدى البنك
+"With the bank, not yet cleared",لدى البنك ولم تُحصّل بعد
+Working…,جارٍ التنفيذ…
+You are not permitted to read cheque reports.,ليست لديك صلاحية قراءة تقارير الشيكات.
+You do not have permission to access this company.,ليس لديك صلاحية الوصول إلى هذه الشركة.
+You do not have permission to manage cheques.,ليست لديك صلاحية إدارة الشيكات.
+bank account {0},الحساب البنكي {0}
+customer {0},العميل {0}
+optional,اختياري
+post-dated,مؤجل التاريخ
+the cancellation was refused,تم رفض الإلغاء
+{0} and {1} cannot be the same account: the whole point is to see where a cheque is.,لا يمكن أن يكون {0} و{1} الحساب نفسه؛ فالهدف هو تتبع موقع الشيك.
+{0} cannot change once this cheque has entries posted against it.,لا يمكن تغيير {0} بعد ترحيل قيود مرتبطة بهذا الشيك.
+{0} cheques,{0} شيكات
+{0} does not apply to {1} cheques.,الإجراء {0} لا ينطبق على الشيكات {1}.
+{0} has already been processed for cheque {1} (reference: {2}).,تمت معالجة {0} مسبقاً للشيك {1} (المرجع: {2}).
+{0} is an Inbound cheque type; a Pay payment needs an Outbound one.,{0} نوع شيك وارد، بينما يتطلب الدفع نوعاً صادراً.
+{0} is an Outbound cheque type; a Receive payment needs an Inbound one.,{0} نوع شيك صادر، بينما يتطلب الاستلام نوعاً وارداً.
+{0} is only allowed from {1}. Cheque {2} is {3}.,الإجراء {0} مسموح فقط من الحالة {1}. حالة الشيك {2} هي {3}.
+{0} of {1},{0} من {1}
+{0} selected,تم تحديد {0}
+"{0} {1} belongs to {2}, not {3}.",{0} {1} يتبع {2} وليس {3}.
+"{0} {1} has Account Type = {2}. Cheque clearing accounts must be ordinary ledgers with no account type: a cheque in hand is not cash, and Bank/Cash accounts are pulled into the Bank Clearance tool.",نوع الحساب {0} {1} هو {2}. يجب أن تكون الحسابات الوسيطة للشيكات حسابات تفصيلية بلا نوع حساب؛ فالشيك في الحيازة ليس نقداً، وتُدرج حسابات البنك والنقد في أداة المطابقة البنكية.
+{0} {1} is a group account. Pick a ledger.,{0} {1} حساب تجميعي؛ اختر حساباً تفصيلياً.
+{0} {1} is disabled.,{0} {1} معطل.
+"{0} {1} is {2}, but an {3} cheque is carried in {4}.",{0} {1} مصنف ضمن {2}، لكن الشيك {3} يجب إثباته ضمن {4}.
+{0}; posted on {1} because {2},{0}؛ رُحّل في {1} بسبب {2}

@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=/assets/cheque_management/cheques/ && yarn copy-html-entry",
+    "build": "vite build --base=/assets/cheque_management/cheques/",
     "copy-html-entry": "cp ../cheque_management/public/cheques/index.html ../cheque_management/www/cheques.html",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "watch": "vite build --watch --base=/assets/cheque_management/cheques/"
   },
   "dependencies": {
     "@sanawbar/core": "file:../../sanawbar/frontend",

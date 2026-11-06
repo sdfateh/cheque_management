@@ -42,17 +42,21 @@ def make_account(account_name, parent, root_type, account_type=None):
 	name = acc(account_name)
 	if frappe.db.exists("Account", name):
 		return name
-	return frappe.get_doc(
-		{
-			"doctype": "Account",
-			"company": COMPANY,
-			"account_name": account_name,
-			"parent_account": acc(parent),
-			"root_type": root_type,
-			"account_type": account_type,
-			"is_group": 0,
-		}
-	).insert().name
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Account",
+				"company": COMPANY,
+				"account_name": account_name,
+				"parent_account": acc(parent),
+				"root_type": root_type,
+				"account_type": account_type,
+				"is_group": 0,
+			}
+		)
+		.insert()
+		.name
+	)
 
 
 class TestChequeOperations(IntegrationTestCase):
@@ -139,9 +143,7 @@ class TestChequeOperations(IntegrationTestCase):
 		cls.creditor = frappe.db.get_value(
 			"Account", {"company": COMPANY, "account_type": "Payable", "is_group": 0}, "name"
 		)
-		cls.cost_center = frappe.db.get_value(
-			"Cost Center", {"company": COMPANY, "is_group": 0}, "name"
-		)
+		cls.cost_center = frappe.db.get_value("Cost Center", {"company": COMPANY, "is_group": 0}, "name")
 
 	@classmethod
 	def build_cheque_types(cls):
@@ -285,9 +287,7 @@ class TestChequeOperations(IntegrationTestCase):
 		self.assertEqual(cost_center["options"], "Cost Center")
 		self.assertEqual(cost_center["filters"], {"company": COMPANY})
 
-		results = cheque_api.search_link(
-			"Cost Center", txt=self.cost_center, filters={"company": COMPANY}
-		)
+		results = cheque_api.search_link("Cost Center", txt=self.cost_center, filters={"company": COMPANY})
 		self.assertIn(self.cost_center, [row["value"] for row in results])
 
 	def test_quick_capture_dimensions_reach_every_accounting_entry(self):
@@ -306,9 +306,7 @@ class TestChequeOperations(IntegrationTestCase):
 		self.assertEqual(
 			frappe.db.get_value("Payment Entry", out["payment_entry"], "cost_center"), self.cost_center
 		)
-		self.assertEqual(
-			frappe.db.get_value(CHEQUE_DT, out["cheque"], "cost_center"), self.cost_center
-		)
+		self.assertEqual(frappe.db.get_value(CHEQUE_DT, out["cheque"], "cost_center"), self.cost_center)
 		capture_dimensions = frappe.get_all(
 			"GL Entry",
 			filters={
@@ -362,6 +360,25 @@ class TestChequeOperations(IntegrationTestCase):
 		with self.assertRaises(frappe.ValidationError):
 			doc.save()
 
+	def test_json_roundtrip_can_save_unchanged_cheque_date(self):
+		_pe, cheque = self.capture("T-DATE-JSON")
+		payload = json.loads(frappe.get_doc(CHEQUE_DT, cheque).as_json())
+		self.assertIsInstance(payload["cheque_date"], str)
+		payload["bank_account"] = self.bank
+		frappe.get_doc(payload).save()
+		stored = frappe.get_doc(CHEQUE_DT, cheque)
+		self.assertEqual(str(stored.cheque_date), payload["cheque_date"])
+		self.assertEqual(stored.bank_account, self.bank)
+
+	def test_json_roundtrip_rejects_changed_cheque_date(self):
+		_pe, cheque = self.capture("T-DATE-LOCK")
+		payload = json.loads(frappe.get_doc(CHEQUE_DT, cheque).as_json())
+		original_date = payload["cheque_date"]
+		payload["cheque_date"] = add_days(original_date, 1)
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc(payload).save()
+		self.assertEqual(str(frappe.get_doc(CHEQUE_DT, cheque).cheque_date), original_date)
+
 	def test_deposit_does_not_touch_the_bank(self):
 		"""The whole point of the three-account model.
 
@@ -403,9 +420,7 @@ class TestChequeOperations(IntegrationTestCase):
 		doc = frappe.get_doc("MFG Cheque", cheque)
 		self.assertEqual(doc.status, "Bounced")
 		self.assertEqual(doc.deposit_reversal_method, "Cancellation")
-		self.assertEqual(
-			frappe.db.get_value("Journal Entry", doc.deposit_journal_entry, "docstatus"), 2
-		)
+		self.assertEqual(frappe.db.get_value("Journal Entry", doc.deposit_journal_entry, "docstatus"), 2)
 
 		gl = self.gl("Journal Entry", out["journal_entry"])
 		self.assertEqual(gl[self.receivable], (100.0, 0.0))
@@ -561,7 +576,7 @@ class TestChequeOperations(IntegrationTestCase):
 					"cheque_number": "T-BY-HAND",
 					"status": "Received",
 				}
-				).insert()
+			).insert()
 
 	def test_captured_cheque_cannot_be_deleted_directly(self):
 		_pe, cheque = self.capture("T-NO-DELETE")
@@ -809,16 +824,12 @@ class TestChequeOperations(IntegrationTestCase):
 		self.capture("T-REPORT-POS", amount=125.0, party=party)
 		filters = {"company": COMPANY, "customer": party}
 
-		_columns, register, _message, _chart, summary = reporting.execute_report(
-			"Cheque Register", filters
-		)
+		_columns, register, _message, _chart, summary = reporting.execute_report("Cheque Register", filters)
 		self.assertEqual(len(register), 1)
 		self.assertEqual(register[0].base_amount, 125.0)
 		self.assertEqual(summary[1]["value"], 125.0)
 
-		_columns, position, _message, _chart, summary = reporting.execute_report(
-			"Cheque Position", filters
-		)
+		_columns, position, _message, _chart, summary = reporting.execute_report("Cheque Position", filters)
 		received = next(row for row in position if row.status == "Received")
 		self.assertEqual(received.amount, 125.0)
 		self.assertEqual(summary[0]["value"], 125.0)
@@ -859,9 +870,7 @@ class TestChequeOperations(IntegrationTestCase):
 			("shortcut", "shortcut_name", workspace.shortcuts),
 		)
 		for block_type, fieldname, rows in block_references:
-			referenced_labels = {
-				block["data"][fieldname] for block in content if block["type"] == block_type
-			}
+			referenced_labels = {block["data"][fieldname] for block in content if block["type"] == block_type}
 			self.assertSetEqual(referenced_labels, {row.label for row in rows})
 
 	def test_reconciliation_matches_open_cheque_to_configured_gl(self):
@@ -919,3 +928,43 @@ class TestChequeOperations(IntegrationTestCase):
 				columns, rows, _message, _chart, _summary = reporting.execute_report(report, filters)
 				self.assertTrue(columns)
 				self.assertIsInstance(rows, list)
+
+	def test_standard_api_cannot_forge_tracker_status(self):
+		from frappe.client import set_value
+
+		pe, cheque = self.capture("SEC-STATUS")
+		with self.assertRaises(frappe.ValidationError):
+			set_value(CHEQUE_DT, cheque, "status", "Cleared")
+		self.assertEqual(frappe.db.get_value(CHEQUE_DT, cheque, "status"), "Received")
+		self.assertEqual(self.gl("Payment Entry", pe.name)[self.in_hand], (100.0, 0.0))
+
+	def test_standard_api_cannot_reset_accounting_guards(self):
+		from frappe.client import set_value
+
+		_pe, cheque = self.capture("SEC-DOWNSTREAM")
+		deposit = ops.deposit(cheque)
+		with self.assertRaises(frappe.ValidationError):
+			set_value(CHEQUE_DT, cheque, {"has_downstream_entries": 0, "amount": 999}, None)
+		self.assertEqual(frappe.db.get_value(CHEQUE_DT, cheque, "amount"), 100)
+		self.assertEqual(self.gl("Journal Entry", deposit["journal_entry"])[self.transit], (100.0, 0.0))
+
+	def test_payment_tracker_link_cannot_be_forged_or_removed(self):
+		from frappe.client import set_value
+
+		pe, cheque = self.capture("SEC-PE-A")
+		_other, other_cheque = self.capture("SEC-PE-B")
+		for value in (other_cheque, ""):
+			with self.subTest(value=value), self.assertRaises(frappe.PermissionError):
+				set_value("Payment Entry", pe.name, "custom_mfg_cheque", value)
+		self.assertEqual(frappe.db.get_value("Payment Entry", pe.name, "custom_mfg_cheque"), cheque)
+		self.assertEqual(frappe.db.get_value(CHEQUE_DT, other_cheque, "status"), "Received")
+
+	def test_new_payment_cannot_claim_an_existing_cheque_tracker(self):
+		pe, cheque = self.capture("SEC-PE-SOURCE")
+		forged = frappe.copy_doc(pe)
+		forged.reference_no = f"SEC-FORGED-{self.RUN}"
+		forged.custom_mfg_cheque = cheque
+		with self.assertRaises(frappe.PermissionError):
+			forged.insert()
+		self.assertEqual(frappe.db.get_value(CHEQUE_DT, cheque, "source_payment_entry"), pe.name)
+		self.assertEqual(self.gl("Payment Entry", pe.name)[self.in_hand], (100.0, 0.0))

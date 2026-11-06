@@ -36,6 +36,7 @@ from cheque_management.cheque_management.doctype.mfg_cheque_settings.mfg_cheque_
 	get_settings,
 )
 from cheque_management.i18n import _
+from cheque_management.security import _lifecycle_payment_scope, _save_cheque
 
 CHEQUE = "MFG Cheque"
 CHEQUE_TYPE = "MFG Cheque Type"
@@ -115,11 +116,19 @@ def _claim(cheque, action, skip_locked=False):
 			return None, None
 		frappe.throw(_("Cheque {0} not found.").format(cheque))
 
+	doc = frappe.get_doc(CHEQUE, cheque)
+	doc.check_permission("write")
+
 	by_direction = TRANSITIONS[action].get(row.direction)
 	if not by_direction:
 		frappe.throw(
 			_("{0} does not apply to {1} cheques.").format(
-				_(action.replace("_", " ").title()), _(row.direction)
+				_(
+					{"clear": "Clear cheque", "return_to_party": "Return to Customer"}.get(
+						action, action.replace("_", " ").title()
+					)
+				),
+				_(row.direction),
 			)
 		)
 
@@ -127,15 +136,17 @@ def _claim(cheque, action, skip_locked=False):
 	if row.status not in legal_from:
 		frappe.throw(
 			_("{0} is only allowed from {1}. Cheque {2} is {3}.").format(
-				_(action.replace("_", " ").title()),
+				_(
+					{"clear": "Clear cheque", "return_to_party": "Return to Customer"}.get(
+						action, action.replace("_", " ").title()
+					)
+				),
 				", ".join(_(s) for s in legal_from),
 				cheque,
 				_(row.status),
 			)
 		)
 
-	doc = frappe.get_doc(CHEQUE, cheque)
-	doc.check_permission("write")
 	return doc, next_status
 
 
@@ -158,7 +169,7 @@ def _mark_downstream(cheque):
 	"""
 	if not cheque.has_downstream_entries:
 		cheque.has_downstream_entries = 1
-		cheque.save()
+		_save_cheque(cheque)
 
 
 # ------------------------------------------------------------------- accounts
@@ -354,8 +365,9 @@ def _book_fx_residue(je, cheque):
 
 
 def _submit(doc):
-	doc.insert()
-	doc.submit()
+	with _lifecycle_payment_scope(doc):
+		doc.insert()
+		doc.submit()
 	return doc
 
 
@@ -534,16 +546,24 @@ def mature(cheque, posting_date=None):
 		remark,
 	)
 	if doc.direction == INBOUND:
-		_je_row(je, accounts.clearing, debit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions)
-		_je_row(je, accounts.post_dated, credit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions)
+		_je_row(
+			je, accounts.clearing, debit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions
+		)
+		_je_row(
+			je, accounts.post_dated, credit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions
+		)
 	else:
-		_je_row(je, accounts.post_dated, debit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions)
-		_je_row(je, accounts.clearing, credit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions)
+		_je_row(
+			je, accounts.post_dated, debit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions
+		)
+		_je_row(
+			je, accounts.clearing, credit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions
+		)
 	_book_fx_residue(je, doc)
 	_submit(je)
 
 	doc.update({"maturity_journal_entry": je.name, "is_post_dated": 0, "status": next_status})
-	doc.save()
+	_save_cheque(doc)
 	_mark_downstream(doc)
 	return {
 		"cheque": doc.name,
@@ -577,9 +597,7 @@ def mature_post_dated_cheques():
 			frappe.db.commit()
 		except Exception:  # noqa: BLE001 - each scheduled cheque is isolated
 			frappe.db.rollback()
-			frappe.log_error(
-				title=f"MFG Cheque: maturing {name} failed", message=frappe.get_traceback()
-			)
+			frappe.log_error(title=f"MFG Cheque: maturing {name} failed", message=frappe.get_traceback())
 
 
 # ------------------------------------------------------------------- deposit
@@ -611,7 +629,7 @@ def deposit(cheque, posting_date=None):
 	_submit(je)
 
 	doc.update({"deposit_journal_entry": je.name, "status": next_status})
-	doc.save()
+	_save_cheque(doc)
 	_mark_downstream(doc)
 	return {"cheque": doc.name, "status": next_status, "journal_entry": je.name}
 
@@ -629,7 +647,7 @@ def clear(cheque, posting_date=None, bank_account=None):
 	Outbound : Dr Cheques Payable / Cr Bank
 	"""
 	doc, next_status = _claim(cheque, "clear")
-	_already(doc, "clear_payment_entry", _("Clear"))
+	_already(doc, "clear_payment_entry", _("Clear cheque"))
 
 	accounts = _accounts(doc)
 	bank = _bank_account(doc, bank_account)
@@ -646,7 +664,7 @@ def clear(cheque, posting_date=None, bank_account=None):
 	_submit(pe)
 
 	doc.update({"clear_payment_entry": pe.name, "status": next_status})
-	doc.save()
+	_save_cheque(doc)
 	_mark_downstream(doc)
 	return {"cheque": doc.name, "status": next_status, "payment_entry": pe.name}
 
@@ -748,9 +766,7 @@ def bounce(
 	else:
 		relieved = accounts.clearing
 
-	je = _new_journal_entry(
-		doc, posting_date, _("Cheque {0} bounced").format(doc.cheque_number)
-	)
+	je = _new_journal_entry(doc, posting_date, _("Cheque {0} bounced").format(doc.cheque_number))
 	if doc.direction == INBOUND:
 		demoted = _append_party_rows(je, doc, "debit", dimensions)
 		_je_row(je, relieved, credit=doc.amount, exchange_rate=doc.exchange_rate, dimensions=dimensions)
@@ -769,7 +785,7 @@ def bounce(
 	if mechanism:
 		updates["deposit_reversal_method"] = mechanism
 	doc.update(updates)
-	doc.save()
+	_save_cheque(doc)
 	_mark_downstream(doc)
 
 	fee = _book_fee(doc, posting_date, fee_amount, fee_treatment, party_share, bank_account, dimensions)
@@ -815,12 +831,16 @@ def _unwind_deposit(cheque, posting_date, dimensions):
 		posting_date,
 		_("Deposit of cheque {0} reversed on bounce ({1})").format(cheque.cheque_number, blocked),
 	)
-	_je_row(je, accounts.clearing, debit=cheque.amount, exchange_rate=cheque.exchange_rate, dimensions=dimensions)
-	_je_row(je, accounts.transit, credit=cheque.amount, exchange_rate=cheque.exchange_rate, dimensions=dimensions)
+	_je_row(
+		je, accounts.clearing, debit=cheque.amount, exchange_rate=cheque.exchange_rate, dimensions=dimensions
+	)
+	_je_row(
+		je, accounts.transit, credit=cheque.amount, exchange_rate=cheque.exchange_rate, dimensions=dimensions
+	)
 	_book_fx_residue(je, cheque)
 	_submit(je)
 	cheque.deposit_reversal_journal_entry = je.name
-	cheque.save()
+	_save_cheque(cheque)
 	return "Dated Reversal"
 
 
@@ -836,9 +856,7 @@ def _book_fee(cheque, posting_date, fee_amount, fee_treatment, party_share, bank
 
 	fee_treatment = fee_treatment or get_company_settings(cheque.company).default_fee_treatment
 	if fee_treatment not in FEE_TREATMENTS:
-		frappe.throw(
-			_("Fee treatment must be one of {0}.").format(", ".join(_(t) for t in FEE_TREATMENTS))
-		)
+		frappe.throw(_("Fee treatment must be one of {0}.").format(", ".join(_(t) for t in FEE_TREATMENTS)))
 	# The supplier did not cause our outbound cheque to bounce. Even if a global
 	# default or a direct API payload says otherwise, the company absorbs it.
 	if cheque.direction == OUTBOUND:
@@ -855,9 +873,7 @@ def _book_fee(cheque, posting_date, fee_amount, fee_treatment, party_share, bank
 	else:
 		party_amount = flt(party_share)
 		if party_amount <= 0 or party_amount >= fee_amount:
-			frappe.throw(
-				_("A split fee needs a party share between 0 and {0}.").format(fee_amount)
-			)
+			frappe.throw(_("A split fee needs a party share between 0 and {0}.").format(fee_amount))
 		expense_amount = flt(fee_amount - party_amount)
 
 	if expense_amount and not settings.bank_charges_account:
@@ -894,7 +910,7 @@ def _book_fee(cheque, posting_date, fee_amount, fee_treatment, party_share, bank
 			"company_fee_share": expense_amount,
 		}
 	)
-	cheque.save()
+	_save_cheque(cheque)
 	return je.name
 
 
@@ -914,7 +930,7 @@ def return_to_party(cheque, returned_on=None, note=None):
 			"returned_note": cstr(note),
 		}
 	)
-	doc.save()
+	_save_cheque(doc)
 	return {"cheque": doc.name, "status": next_status}
 
 
@@ -1115,9 +1131,7 @@ def get_cheque_dashboard(filters=None):
 
 	today = getdate(nowdate())
 	company = (json.loads(filters) if isinstance(filters, str) else (filters or {})).get("company")
-	currency = (
-		_company_currency(company) if company else frappe.defaults.get_global_default("currency")
-	)
+	currency = _company_currency(company) if company else frappe.defaults.get_global_default("currency")
 
 	def bucket_of(row):
 		if row.status not in OUTSTANDING_STATUSES:
@@ -1146,7 +1160,14 @@ def get_cheque_dashboard(filters=None):
 	kpis["overdue"] = {"count": 0, "amount": 0.0}
 	kpis["outstanding"] = {"count": 0, "amount": 0.0}
 
-	order = ["Overdue", "Due in 7 days", "Due in 30 days", "Due in 90 days", "Later", "Undated"]
+	order = {
+		"Overdue": "overdue",
+		"Due in 7 days": "due_in_7_days",
+		"Due in 30 days": "due_in_30_days",
+		"Due in 90 days": "due_in_90_days",
+		"Later": "later",
+		"Undated": "undated",
+	}
 	buckets = {name: {"count": 0, "amount": 0.0} for name in order}
 
 	for row in rows:
@@ -1171,7 +1192,11 @@ def get_cheque_dashboard(filters=None):
 
 	return {
 		"kpis": kpis,
-		"buckets": [{"label": name, **buckets[name]} for name in order if buckets[name]["count"]],
+		"buckets": [
+			{"key": key, "label": _(name), **buckets[name]}
+			for name, key in order.items()
+			if buckets[name]["count"]
+		],
 		"currency": currency,
 		"precision": frappe.get_precision(CHEQUE, "base_amount"),
 	}
@@ -1239,9 +1264,13 @@ def get_quick_entry(company=None):
 
 	companies = frappe.get_list("Company", pluck="name", limit_page_length=0)
 	company = company or frappe.defaults.get_user_default("Company") or (companies[0] if companies else None)
+	if company and company not in companies:
+		frappe.throw(_("You do not have permission to access this company."), frappe.PermissionError)
+	if company:
+		frappe.get_doc("Company", company).check_permission("read")
 	settings = get_company_settings(company) if company else frappe._dict()
 
-	types = frappe.get_all(
+	types = frappe.get_list(
 		CHEQUE_TYPE,
 		filters={"company": company, "enabled": 1} if company else {"enabled": 1},
 		fields=["name", "direction", "currency"],

@@ -123,14 +123,31 @@ cheque_management.reporting.filters = function (report_name, keys, extras) {
 	const common = cheque_management.reporting.common_filters();
 	const filters = keys.map((key) => common[key]).filter(Boolean);
 	if (extras) filters.push(...extras);
-	frappe.query_reports[report_name] = { filters };
+	frappe.query_reports[report_name] = {
+		filters,
+		formatter: cheque_management.reporting.translated_formatter,
+	};
 	if (window.erpnext?.utils?.add_dimensions) {
 		erpnext.utils.add_dimensions(report_name, filters.length);
 	}
 };
 
+// Translate only controlled display enums. Keep names, account codes, filter
+// values, and row data unchanged so links and reconciliation logic remain valid.
+cheque_management.reporting.translated_formatter = function (value, row, column, data, default_formatter) {
+	const translatedFields = new Set([
+		"status", "direction", "party_type", "previous_status", "new_status",
+		"original_status", "cancelled_from_status", "aging_bucket", "maturity_bucket",
+		"aging_indicator", "action", "category",
+	]);
+	const displayValue = translatedFields.has(column?.fieldname) && typeof value === "string"
+		? __(value)
+		: value;
+	return default_formatter(displayValue, row, column, data);
+};
+
 cheque_management.reporting.exception_formatter = function (value, row, column, data, default_formatter) {
-	value = default_formatter(value, row, column, data);
+	value = cheque_management.reporting.translated_formatter(value, row, column, data, default_formatter);
 	if (data?.status === "Exception") return `<span class="text-danger fw-bold">${value}</span>`;
 	if (data?.status === "Warning") return `<span class="text-warning fw-bold">${value}</span>`;
 	return value;

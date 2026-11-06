@@ -21,7 +21,7 @@ export const STATUS_TONE = {
 export const ACTION_LABEL = {
 	mature: "Mature",
 	deposit: "Deposit",
-	clear: "Clear",
+	clear: "Clear cheque",
 	bounce: "Bounce",
 	return_to_party: "Return to Customer",
 	replace: "Replace",

@@ -88,8 +88,8 @@ export default function ChequeFilters({ value, onChange, onReset, busy }) {
 				aria-label={__("Direction")}
 			/>
 
-			<div className="flex items-center gap-1.5">
-				<div className="w-48">
+			<div className="flex w-full min-w-0 max-w-full items-center gap-1.5 sm:w-auto">
+				<div className="min-w-0 flex-1 sm:w-48 sm:flex-none">
 					<DateTimePicker
 						mode="date"
 						size="compact"
@@ -100,7 +100,7 @@ export default function ChequeFilters({ value, onChange, onReset, busy }) {
 					/>
 				</div>
 				<span className="text-xs text-content-faint rtl:rotate-180">→</span>
-				<div className="w-48">
+				<div className="min-w-0 flex-1 sm:w-48 sm:flex-none">
 					<DateTimePicker
 						mode="date"
 						size="compact"
@@ -124,7 +124,7 @@ export default function ChequeFilters({ value, onChange, onReset, busy }) {
 
 			{active && (
 				<Button variant="ghost" icon={X} onClick={onReset} disabled={busy}>
-					{__("Clear")}
+					{__("Clear filters")}
 				</Button>
 			)}
 		</div>

@@ -60,6 +60,7 @@ doc_events = {
 	"Payment Entry": {
 		"validate": "cheque_management.cheque_events.validate",
 		"before_submit": "cheque_management.cheque_events.before_submit",
+		"before_update_after_submit": "cheque_management.cheque_events.validate_tracker_link",
 		"on_submit": "cheque_management.cheque_events.on_submit",
 		"on_cancel": "cheque_management.cheque_events.on_cancel",
 	},

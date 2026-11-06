@@ -163,7 +163,7 @@
    "read_only": 1
   },
   {
-   "description": "Our bank account, used by Clear. Editable until the cheque clears.",
+   "description": "Bank account used to settle the cheque. Editable until the first lifecycle entry is posted.",
    "fieldname": "bank_account",
    "fieldtype": "Link",
    "label": "Bank Account",
@@ -486,7 +486,7 @@
    "label": "Control"
   },
   {
-   "description": "Set the moment this cheque has lifecycle entries of its own. Locks the money fields and blocks cancelling the source Payment Entry.",
+   "description": "Set when this cheque has lifecycle entries. Blocks cancellation of the source Payment Entry.",
    "fieldname": "has_downstream_entries",
    "fieldtype": "Check",
    "label": "Has Downstream Entries",

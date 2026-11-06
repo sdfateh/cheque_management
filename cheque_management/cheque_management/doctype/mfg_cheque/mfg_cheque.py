@@ -12,10 +12,11 @@ import frappe
 from frappe.model.document import Document
 
 from cheque_management.i18n import _
+from cheque_management.security import _trusted_capture, _trusted_transition
 
-# Editing any of these after money has moved would make the cheque disagree with
-# the entries already posted against it.
-LOCKED_AFTER_DOWNSTREAM = (
+# Capture has already posted the Payment Entry. These facts must continue to
+# agree with that entry, even before subsequent lifecycle postings.
+IMMUTABLE_CAPTURE_FIELDS = (
 	"amount",
 	"currency",
 	"exchange_rate",
@@ -48,7 +49,7 @@ class MFGCheque(Document):
 		"""
 		if not self.is_new():
 			return
-		if self.flags.from_payment_entry:
+		if _trusted_capture(self):
 			return
 		frappe.throw(
 			_(
@@ -106,13 +107,58 @@ class MFGCheque(Document):
 		# later lifecycle entry, so dimensions are immutable from capture onward.
 		from cheque_management.cheque_operations import dimension_fieldnames
 
-		locked_fields = set(dimension_fieldnames())
-		if self.has_downstream_entries:
-			locked_fields.update(LOCKED_AFTER_DOWNSTREAM)
+		locked_fields = (
+			set(dimension_fieldnames())
+			| set(IMMUTABLE_CAPTURE_FIELDS)
+			| {"direction", "base_amount", "source_payment_entry", "cheque_date", "drawee_bank", "replaces"}
+		)
+		if before.get("has_downstream_entries"):
+			locked_fields.add("bank_account")
+		# Lifecycle state and accounting references can only be changed by the
+		# server's transaction-scoped transitions, never by ordinary document APIs.
+		if not _trusted_transition(self):
+			locked_fields.update(
+				{
+					"status",
+					"is_post_dated",
+					"has_downstream_entries",
+					"maturity_journal_entry",
+					"deposit_journal_entry",
+					"deposit_reversal_method",
+					"deposit_reversal_journal_entry",
+					"clear_payment_entry",
+					"bounce_journal_entry",
+					"bounce_fee_journal_entry",
+					"bounce_date",
+					"bounce_reason",
+					"fee_amount",
+					"fee_treatment",
+					"party_fee_share",
+					"company_fee_share",
+					"returned_on",
+					"returned_note",
+					"cancelled_from_status",
+					"cancellation_date",
+					"cancelled_by",
+					"cancellation_reason",
+					"replaced_by",
+				}
+			)
+		allocation_fields = ("reference_doctype", "reference_name", "allocated_amount")
+		if [
+			tuple(row.get(field) for field in allocation_fields) for row in self.get("allocations") or []
+		] != [
+			tuple(row.get(field) for field in allocation_fields) for row in before.get("allocations") or []
+		]:
+			frappe.throw(_("Captured cheque allocations cannot be changed."))
 		for fieldname in locked_fields:
 			if not self.meta.has_field(fieldname):
 				continue
-			if self.get(fieldname) != before.get(fieldname):
+			# Document APIs serialize dates as ISO strings; compare their values,
+			# not the Python representations loaded from the database. Reject
+			# clearing a value first, since date normalization treats blanks as today.
+			cleared = before.get(fieldname) not in (None, "") and self.get(fieldname) in (None, "")
+			if cleared or self.has_value_changed(fieldname):
 				frappe.throw(
 					_("{0} cannot change once this cheque has entries posted against it.").format(
 						_(self.meta.get_label(fieldname))

@@ -13,6 +13,7 @@
 			// Set before React mounts so the very first paint is already RTL.
 			document.documentElement.lang = window.sanawbar_config.lang;
 			document.documentElement.dir = window.sanawbar_config.direction;
+			document.title = window.sanawbar_config.translations?.Cheques || "Cheques";
 		</script>
 		<script type="module" src="/src/main.jsx"></script>
 	</body>

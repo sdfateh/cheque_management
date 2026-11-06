@@ -226,7 +226,7 @@ export default function Cheques() {
 			)}
 
 			<div className="mt-4 grid gap-4 lg:grid-cols-5">
-				<div className="lg:col-span-3">
+				<div className="min-w-0 lg:col-span-3">
 					<Card padded={false}>
 						<ChequeTable
 							cheques={list.rows}
@@ -268,7 +268,7 @@ export default function Cheques() {
 					</Card>
 				</div>
 
-				<div className="lg:col-span-2">
+				<div className="min-w-0 lg:col-span-2">
 					{selected ? (
 						<ChequeDetail detail={detail} loading={detailLoading} onChanged={refreshAll} />
 					) : (

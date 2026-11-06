@@ -44,11 +44,11 @@ function BucketBars({ buckets, currency, precision }) {
 				// A single measure across named groups: one hue carries magnitude, and
 				// the width IS the comparison. Overdue is the exception - a state, not
 				// a bigger number - so it takes the alert colour and an icon.
-				const overdue = bucket.label === "Overdue";
+				const overdue = bucket.key === "overdue";
 				const pct = max ? Math.max((bucket.amount / max) * 100, 1.5) : 0;
 
 				return (
-					<div key={bucket.label} className="grid grid-cols-[9rem,1fr,auto] items-center gap-3">
+					<div key={bucket.key} className="grid grid-cols-[9rem,1fr,auto] items-center gap-3">
 						<span
 							className={cx(
 								"flex items-center gap-1 truncate text-xs",

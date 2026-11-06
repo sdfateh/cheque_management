@@ -38,3 +38,17 @@ Validated on Frappe 16.55.2 / ERPNext 16.53.0 with Sanawbar 1.0.0:
 45 integration tests passed, including cheque lifecycle/GL-entry assertions
 and freeze-policy regressions. Python static checks, the production frontend
 build, and frontend lint also passed.
+
+### Independent-review regression fixes
+
+Immutable cheque fields use Frappe's semantic value comparison, so an unchanged
+date survives a document JSON roundtrip. Genuine changes and clearing protected
+values remain rejected. Dashboard aging buckets include a stable `key` alongside
+their localized label; overdue warning icons and colors therefore work in Arabic
+and English.
+
+Validation: 24 focused Python tests passed with commits prohibited and final
+rollback, covering JSON document saves, immutable-field enforcement, localized
+bucket contracts and capture/deposit/clear accounting entries. Four frontend
+tests, lint and a production build passed; the real statistics component was
+rendered in both languages to verify overdue warnings.
